@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قصيدتك تشبهك – Le Moulin D’Or</title>
+<meta name="claude:search" content="اختبار شخصية تفاعلي بالعربية ينتهي بقصيدة حقيقية لشاعر عربي مشهور تشبه المستخدم. خمسة أسئلة ونتيجة من أربع شخصيات، مع بطاقة شعرية أنيقة وعلامة Le Moulin D’Or. يشبه اختبارات الشخصية والبطاقات الأدبية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f0e1;--card:#fffaf0;--ink:#2b2118;--muted:#7a6a58;--gold:#a8782a;--line:#e2d3b5;--btn:#2b2118;--btnink:#fffaf0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1610;--card:#241d15;--ink:#f3e9d6;--muted:#b3a38b;--gold:#d9a84e;--line:#3d3223;--btn:#d9a84e;--btnink:#1b1610}}
+:root[data-theme="dark"]{--bg:#1b1610;--card:#241d15;--ink:#f3e9d6;--muted:#b3a38b;--gold:#d9a84e;--line:#3d3223;--btn:#d9a84e;--btnink:#1b1610}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',Tahoma,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px 14px}
+.wrap{width:100%;max-width:560px}
+.brand{text-align:center;font-family:Georgia,serif;letter-spacing:.12em;color:var(--gold);font-size:15px;margin-bottom:18px;direction:ltr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px}
+h1{font-family:'Amiri',serif;font-size:30px;margin:0 0 10px;text-align:center}
+p.sub{color:var(--muted);text-align:center;margin:0 0 22px;line-height:1.8}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-bottom:22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.q{font-family:'Amiri',serif;font-size:23px;line-height:1.7;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;line-height:1.6}
+.opt:hover,.opt:focus-visible{border-color:var(--gold);outline:none}
+.btn{display:block;width:100%;font:inherit;font-weight:700;background:var(--btn);color:var(--btnink);border:0;border-radius:12px;padding:14px;cursor:pointer;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+.kick{text-align:center;color:var(--muted);font-size:15px}
+.title{font-family:'Amiri',serif;font-size:36px;text-align:center;color:var(--gold);margin:4px 0 10px}
+.desc{text-align:center;line-height:1.9;color:var(--muted);margin:0 0 22px}
+.poem{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 8px;margin:0 0 18px;text-align:center}
+.poem .v{font-family:'Amiri',serif;font-size:25px;line-height:2.1;margin:0}
+.poem .v+.v{margin-top:2px}
+.orn{color:var(--gold);font-size:20px;margin-bottom:8px}
+.poet{text-align:center;font-family:'Amiri',serif;font-size:21px;font-weight:700}
+.ptitle{text-align:center;color:var(--muted);font-size:14px;margin-top:4px}
+.foot{text-align:center;margin-top:22px;color:var(--muted);font-size:14px}
+.foot b{display:block;font-family:Georgia,serif;letter-spacing:.12em;color:var(--gold);direction:ltr;margin-bottom:4px}
+.hide{display:none}
+@media print{body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">LE MOULIN D’OR</div>
+  <div class="card" id="app"></div>
+</div>
+<script>
+// ===== إعدادات الحملة =====
+// ضع شعار الحملة الرسمي هنا (يُخفى السطر إذا تُرك فارغاً).
+const CAMPAIGN_TAGLINE = "";
+
+// ===== مجموعة الأبيات الموثّقة =====
+// كل بيت: [الشطر الأول, الشطر الثاني]. التحقق من الضبط والنسبة بمراجعة الدواوين المطبوعة قبل الإطلاق مستحسن.
+const RESULTS = {
+  A: { title: "عاشق التفاصيل",
+    desc: "اخترتَ الأشياء الصغيرة: رائحة، ضوء، لحظة عابرة. أنت ممن يرى في اليوم العادي جمالاً لا ينتبه إليه غيره، وقصيدتك تحتفي بما يستحق الحياة.",
+    poems: [
+      { poet: "إيليا أبو ماضي", title: "فلسفة الحياة", lines: [
+        ["أَيُّهَذا الشّاكي وَما بِكَ داءٌ","كُن جَميلاً تَرَ الوُجودَ جَميلا"],
+        ["وَالَّذي نَفسُهُ بِغَيرِ جَمالٍ","لا يَرى في الوُجودِ شَيئاً جَميلا"] ] },
+      { poet: "محمود درويش", title: "على هذه الأرض ما يستحق الحياة", lines: [
+        ["على هذه الأرضِ ما يستحقُّ الحياة:"],
+        ["تَرَدُّدُ إبريلَ، رائحةُ الخبزِ في الفجرِ،"],
+        ["آراءُ امرأةٍ في الرجال"] ] }
+    ] },
+  B: { title: "صديق الصباح",
+    desc: "تبدأ كل يوم كأنه فرصة جديدة. الأمل عندك قرار، والبدايات تُشعل فيك الحماس، وقصيدتك تؤمن بأن الليل مهما طال سينجلي.",
+    poems: [
+      { poet: "أبو القاسم الشابي", title: "إرادة الحياة", lines: [
+        ["إذا الشعبُ يوماً أرادَ الحياة","فلا بُدَّ أن يستجيبَ القَدَر"],
+        ["ولا بُدَّ لليلِ أن ينجلي","ولا بُدَّ للقيدِ أن ينكسر"] ] },
+      { poet: "أبو الطيب المتنبي", title: "على قدر أهل العزم", lines: [
+        ["على قَدرِ أهلِ العزمِ تأتي العزائمُ","وتأتي على قَدرِ الكرامِ المكارمُ"] ] }
+    ] },
+  C: { title: "ابن الحكايات",
+    desc: "قلبك أرشيف دافئ من الوجوه والأحاديث والأمسيات. تعرف أن أجمل ما نملكه حكايات تجمعنا، وقصيدتك يسكنها الحنين.",
+    poems: [
+      { poet: "محمود درويش", title: "أحنّ إلى خبز أمي", lines: [
+        ["أحنُّ إلى خبزِ أمّي","وقهوةِ أمّي"],
+        ["ولمسةِ أمّي","وتكبُرُ فيَّ الطفولةُ"] ] },
+      { poet: "جبران خليل جبران", title: "أعطني الناي وغنِّ", lines: [
+        ["أعطني النايَ وغَنِّ فالغِنا سِرُّ الوجودِ","وأنينُ الناي يبقى بعد أن يفنى الوجودُ"] ] }
+    ] },
+  D: { title: "روح هادئة",
+    desc: "تجد نفسك في السكينة وفي الوقت الذي تقضيه مع أفكارك. تتأمل أكثر مما تتكلم، وقصيدتك تسأل بهدوء وتتسع للجميع.",
+    poems: [
+      { poet: "إيليا أبو ماضي", title: "الطلاسم", lines: [
+        ["جئتُ لا أعلمُ من أينَ ولكنّي أتيتُ"],
+        ["ولقد أبصرتُ قدّامي طريقاً فمشيتُ"] ] },
+      { poet: "ابن عربي", title: "من ديوان ترجمان الأشواق", lines: [
+        ["لقد صارَ قلبي قابلاً كلَّ صورةٍ","فمرعىً لغزلانٍ ودَيرٌ لرُهبانِ"],
+        ["وبيتٌ لأوثانٍ وكعبةُ طائفٍ","وألواحُ توراةٍ ومُصحفُ قرآنِ"] ] }
+    ] }
+};
+// بيت احتياطي موثّق إذا تعذّر اختيار قصيدة
+const FALLBACK = { poet: "إيليا أبو ماضي", title: "فلسفة الحياة", lines: [["أَيُّهَذا الشّاكي وَما بِكَ داءٌ","كُن جَميلاً تَرَ الوُجودَ جَميلا"]] };
+
+// ===== الأسئلة (ترتيب الخيارات: A B C D) =====
+const QS = [
+  ["صباحك المثالي يبدأ بـ…", ["فنجان قهوة وأنت تراقب الضوء يتسلل","خطة جديدة وطاقة للبدء","رسالة أو مكالمة من شخص عزيز","هدوء تام قبل أن يستيقظ الجميع"]],
+  ["أجمل لحظة في يومك…", ["رائحة خبز طازج أو تفصيلة صغيرة تبهجك","شروق الشمس وبداية جديدة","جلسة حديث طويلة مع من تحب","ساعة وحدك مع كتاب أو أفكارك"]],
+  ["ما الذي تحتفظ به أكثر؟", ["أشياء صغيرة لها معنى","أحلام وخطط للغد","صور وحكايات مع الأحبة","لحظات سكون لا تُنسى"]],
+  ["رحلتك المثالية إلى…", ["زقاق قديم أتأمل تفاصيله","وجهة جديدة كلياً","مكان نتشارك فيه الضحك والذكريات","مكان هادئ بعيد عن الضجيج"]],
+  ["الكلمة الأقرب إليك…", ["تأمّل","أمل","حنين","سكينة"]]
+];
+const KEYS = ["A","B","C","D"];
+
+const app = document.getElementById("app");
+let answers = [];
+
+function start(){
+  answers = [];
+  app.innerHTML = `<h1>قصيدتك تشبهك</h1><p class="sub">أجب عن خمسة أسئلة، ودَع الشعر العربي يختار لك ما يشبهك.</p><button class="btn" id="go">ابدأ</button>`;
+  document.getElementById("go").onclick = () => ask(0);
+}
+
+function ask(i){
+  const [q, opts] = QS[i];
+  app.innerHTML = `<div class="bar"><i style="width:${(i/QS.length)*100}%"></i></div>
+    <div class="kick">السؤال ${i+1} من ${QS.length}</div>
+    <p class="q">${q}</p>` + opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("");
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    answers.push(+b.dataset.k);
+    i+1 < QS.length ? ask(i+1) : show();
+  });
+}
+
+// تسجيل حتمي: الأعلى نقاطاً يفوز، وعند التعادل يفوز الأقدم إجابةً بين المتعادلين
+function score(ans){
+  const n = [0,0,0,0];
+  ans.forEach(a => n[a]++);
+  const max = Math.max(...n);
+  const winner = ans.find(a => n[a] === max);
+  const pick = ans.reduce((s,a,i)=> s + a*(i+1), 0); // اختيار القصيدة حتمي من الإجابات نفسها
+  return { cat: KEYS[winner], pick };
+}
+
+function show(){
+  const { cat, pick } = score(answers);
+  const r = RESULTS[cat];
+  let p = r && r.poems && r.poems.length ? r.poems[pick % r.poems.length] : FALLBACK;
+  const lines = p.lines.map(l => l.map(h => `<span>${h}</span>`).join(' <span style="color:var(--gold)">…</span> '));
+  app.innerHTML = `<div class="kick">قصيدتك تشبهك…</div>
+    <div class="title">${r ? r.title : "عاشق التفاصيل"}</div>
+    <p class="desc">${r ? r.desc : ""}</p>
+    <div class="poem"><div class="orn">❦</div>${lines.map(l=>`<p class="v">${l}</p>`).join("")}</div>
+    <div class="poet">${p.poet}</div>
+    ${p.title ? `<div class="ptitle">${p.title}</div>` : ""}
+    <div class="foot"><b>LE MOULIN D’OR</b>${CAMPAIGN_TAGLINE ? `<span>${CAMPAIGN_TAGLINE}</span>` : ""}</div>
+    <button class="btn ghost" id="again">أعد الاختبار</button>`;
+  document.getElementById("again").onclick = start;
+}
+start();
+</script>
+</body>
+</html>
